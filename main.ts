@@ -120,8 +120,13 @@ function main(): void {
   };
 
   // Copy game/ and screenshots/ into the output dir, then write dossier.json.
-  fs.rmSync(OUT_DIR, { recursive: true, force: true });
+  // The output dir itself is a mount point the grader owns: never remove,
+  // rename or recreate it, only clear the entries inside it (it starts empty
+  // on the grader, so this is normally a no-op).
   fs.mkdirSync(OUT_DIR, { recursive: true });
+  for (const entry of fs.readdirSync(OUT_DIR)) {
+    fs.rmSync(path.join(OUT_DIR, entry), { recursive: true, force: true });
+  }
   fs.cpSync(gameDir, path.join(OUT_DIR, 'game'), { recursive: true });
   fs.cpSync(shotsDir, path.join(OUT_DIR, 'screenshots'), { recursive: true });
   fs.writeFileSync(
