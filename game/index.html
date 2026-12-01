@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VOID SALVAGE — Make the best arcade game</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{"imports": {"three": "./vendor/three.module.js"}}
+</script>
+</head>
+<body>
+<div id="game"></div>
+
+<!-- ============ HUD (visible during play / pause / shop) ============ -->
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div id="hud-score-wrap">
+      <div id="hud-score">000000</div>
+      <div id="hud-combo"></div>
+    </div>
+    <div id="hud-boss">
+      <div id="hud-boss-text">☠ DREADNOUGHT</div>
+      <div class="bar"><div id="hud-boss-fill"></div></div>
+    </div>
+  </div>
+  <div id="hud-topleft">
+    <div id="hud-lives">♥♥♥</div>
+    <div id="hud-hull">HULL 100/100</div>
+  </div>
+  <div id="hud-topright">
+    <div id="hud-wave">WAVE 1</div>
+    <div id="hud-credits">◈ 0 SALVAGE</div>
+  </div>
+  <div id="hud-bottomleft">
+    <div class="bar-row"><span id="hud-shield-text">SHIELD 50</span><div class="bar"><div id="hud-shield-fill"></div></div></div>
+    <div class="bar-row"><span id="hud-heat-text">HEAT 0%</span><div class="bar"><div id="hud-heat-fill"></div></div></div>
+    <div class="bar-row"><span>DASH</span><div class="bar"><div id="hud-dash-fill"></div></div></div>
+  </div>
+  <div id="hud-missions"></div>
+  <div id="hud-echo"></div>
+  <div id="hud-radio"></div>
+</div>
+
+<!-- ============ TITLE ============ -->
+<div id="screen-title" class="screen active">
+  <h1>VOID SALVAGE</h1>
+  <p class="tagline">A salvage tug. A collapsing belt. The dead still fly with you.</p>
+  <div class="spec">
+    <div><b>5</b> wave types · boss every 5th wave</div>
+    <div><b>8</b> systems: hull · shield · heat · dash · combo · salvage · missions · echoes</div>
+    <div><b>6</b> upgrades between waves · <b>3</b> lives · <b>1</b> ghost per lost life</div>
+    <div><b>WOW:</b> ECHO WINGMAN — every life you lose replays beside you and shoots what you shot.</div>
+  </div>
+  <p id="title-best">BEST SCORE: 0 · TOP 50 SHARE $100</p>
+  <button id="btn-start" class="btn big">▶ LAUNCH — ENTER</button>
+  <button id="btn-howto" class="btn">HOW TO FLY</button>
+  <p class="controls">WASD / ARROWS fly · MOUSE aim · CLICK / SPACE fire · SHIFT dash · P pause · M mute</p>
+</div>
+
+<!-- ============ HOW TO ============ -->
+<div id="screen-howto" class="screen">
+  <h2>HOW TO FLY</h2>
+  <div class="howto-grid">
+    <div><b>WASD / ARROWS</b><span>thrust the tug</span></div>
+    <div><b>MOUSE</b><span>aim the cannon</span></div>
+    <div><b>CLICK / SPACE</b><span>fire (watch HEAT — overheating locks the gun)</span></div>
+    <div><b>SHIFT</b><span>ion dash (brief invulnerability burst)</span></div>
+    <div><b>P / ESC</b><span>pause</span></div>
+    <div><b>M</b><span>mute</span></div>
+  </div>
+  <p>Blast asteroids → collect the glowing <b class="pod">salvage pods</b> → spend credits on upgrades between waves.</p>
+  <p>Chain kills inside 4 seconds to raise your <b>combo multiplier</b> (up to x3).</p>
+  <p>Every 5th wave a <b class="boss">DREADNOUGHT</b> hunts you. Break its glowing core.</p>
+  <p>When you lose a life, its <b class="echo">ECHO</b> keeps flying beside you, firing your old shots.</p>
+  <button id="btn-howto-back" class="btn big">BACK — ENTER</button>
+</div>
+
+<!-- ============ BRIEFING ============ -->
+<div id="screen-briefing" class="screen">
+  <h2>CONTRACT BRIEFING</h2>
+  <div id="briefing-body"></div>
+  <button id="btn-brief-launch" class="btn big">LAUNCH — ENTER</button>
+</div>
+
+<!-- ============ PAUSE ============ -->
+<div id="screen-pause" class="screen">
+  <h2>PAUSED</h2>
+  <p>Kestrel-9 holding position. The belt waits for no one — except now.</p>
+  <button id="btn-pause-resume" class="btn big">RESUME — ENTER</button>
+  <button id="btn-pause-restart" class="btn">RESTART RUN — R</button>
+  <button id="btn-pause-title" class="btn">QUIT TO TITLE — ESC</button>
+</div>
+
+<!-- ============ WAVE CLEAR / SHOP ============ -->
+<div id="screen-shop" class="screen">
+  <h2>WAVE CLEARED</h2>
+  <p id="shop-wave">WAVE 1 CLEARED</p>
+  <p id="shop-credits">◈ 0 SALVAGE CREDITS</p>
+  <div id="shop-items"></div>
+  <p class="shop-hint">Click an upgrade or press its number key. Spend now — the belt will not wait.</p>
+  <button id="btn-shop-next" class="btn big">NEXT WAVE — ENTER</button>
+</div>
+
+<!-- ============ GAME OVER / DEBRIEF ============ -->
+<div id="screen-over" class="screen">
+  <h2>GAME OVER</h2>
+  <p class="over-sub">KESTREL-9 LOST — THE BELT KEEPS THE REST</p>
+  <div id="over-body"></div>
+  <button id="btn-over-retry" class="btn big">FLY AGAIN — ENTER</button>
+  <button id="btn-over-title" class="btn">TITLE — ESC</button>
+</div>
+
+<div id="err"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
